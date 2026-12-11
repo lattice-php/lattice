@@ -77,7 +77,6 @@
     "oxfmt": "^0.63.0",
     "oxlint": "^1.78.0",
     "playwright": "~1.65.0",
-    "prosemirror-view": "~1.43.1",
     "publint": "^0.3.23",
     "pusher-js": "^8.6.0",
     "react": "^19.2.8",
