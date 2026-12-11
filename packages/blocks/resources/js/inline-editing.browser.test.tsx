@@ -1,4 +1,4 @@
-import { page, userEvent } from "vitest/browser";
+import { type Locator, page, userEvent } from "vitest/browser";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createRegistry } from "@lattice-php/core";
 import { renderWithRegistry } from "@lattice-php/core/browser-test-support";
@@ -30,6 +30,16 @@ function renderEditor(doc: BlockDocument) {
 
 function renders(calls: EditorEndpointCall[]): BlockNode[] {
   return calls.filter((call) => call.op === "render").map((call) => call.body.block as BlockNode);
+}
+
+/**
+ * Puts the caret at the start of a text field the way a user would: by
+ * clicking there. Pressing Home right after a click races ProseMirror, which
+ * (since prosemirror-view 1.44) reverts a jump to the document start that
+ * happens within 200ms of the editor gaining focus.
+ */
+async function clickAtStart(locator: Locator): Promise<void> {
+  await userEvent.click(locator, { position: { x: 1, y: 1 } });
 }
 
 function focusedBlockId(): string | null {
@@ -91,8 +101,8 @@ describe("inline editing", () => {
     stubEndpoint();
     renderEditor(document(block("p", paragraphType.type, { content: richDoc("Hello world") })));
 
-    await userEvent.click(page.getByTestId("inline-p-content"));
-    await userEvent.keyboard("{Home}{ArrowRight}{ArrowRight}{ArrowRight}{ArrowRight}{ArrowRight}");
+    await clickAtStart(page.getByTestId("inline-p-content"));
+    await userEvent.keyboard("{ArrowRight}{ArrowRight}{ArrowRight}{ArrowRight}{ArrowRight}");
     await userEvent.keyboard("{Enter}");
 
     await expect.poll(() => rootBlocks().length).toBe(2);
@@ -110,8 +120,7 @@ describe("inline editing", () => {
       ),
     );
 
-    await userEvent.click(page.getByTestId("inline-b-content"));
-    await userEvent.keyboard("{Home}");
+    await clickAtStart(page.getByTestId("inline-b-content"));
     await userEvent.keyboard("{Backspace}");
 
     await expect.poll(() => rootBlocks().map((entry) => entry.id)).toEqual(["a"]);
