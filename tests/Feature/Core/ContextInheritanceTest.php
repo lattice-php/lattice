@@ -42,7 +42,7 @@ test('wrap frames nest cumulatively, filter to the whitelist, and pop even when 
     expect($scope->inheritable())->toBe([]);
 
     try {
-        $scope->wrap(['tenant' => 'acme'], fn () => throw new RuntimeException('boom'));
+        $scope->wrap(['tenant' => 'acme'], fn (): never => throw new RuntimeException('boom'));
     } catch (RuntimeException) {
     }
 

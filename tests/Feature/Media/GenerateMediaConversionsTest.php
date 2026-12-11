@@ -231,13 +231,13 @@ test('a source the driver cannot decode is logged instead of failing the job', f
 });
 
 test('the job waits for the surrounding transaction to commit', function (): void {
-    expect((new GenerateMediaConversions(Media::factory()->create()))->afterCommit)->toBeTrue();
+    expect(new GenerateMediaConversions(Media::factory()->create())->afterCommit)->toBeTrue();
 });
 
 test('the configured queue is honoured', function (): void {
     config()->set('media.queue', 'media');
 
-    expect((new GenerateMediaConversions(Media::factory()->create()))->queue)->toBe('media');
+    expect(new GenerateMediaConversions(Media::factory()->create())->queue)->toBe('media');
 });
 
 test('overlapping jobs for the same media are released, retried and never deadlock', function (): void {

@@ -293,8 +293,8 @@ describe("Chart component", () => {
     const segments = Array.from(track?.children ?? []);
 
     expect(segments).toHaveLength(2);
-    expect(segments[0]).toHaveStyle({ background: "#111827", width: "75%" });
-    expect(segments[1]).toHaveStyle({ background: "#2563eb", width: "25%" });
+    expect(segments[0]).toHaveStyle({ backgroundColor: "#111827", width: "75%" });
+    expect(segments[1]).toHaveStyle({ backgroundColor: "#2563eb", width: "25%" });
     expect(segments[0]).toHaveAttribute("title", "Direct: $3");
     expect(segments[1]).toHaveAttribute("title", "Partner: $1");
     expect(screen.getByText("Direct")).toBeVisible();

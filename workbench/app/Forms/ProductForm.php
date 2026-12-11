@@ -154,7 +154,7 @@ class ProductForm extends FormDefinition
     {
         $defaults = array_filter(
             $priceRows,
-            static fn (array $row): bool => ($row['group_id'] ?? '') === '' || ($row['group_id'] ?? null) === null,
+            static fn (array $row): bool => ($row['group_id'] ?? '') === '',
         );
 
         if (count($defaults) > 1) {

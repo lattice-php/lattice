@@ -51,6 +51,7 @@ final readonly class PropertyTypeMapper
     }
 
     /**
+     * @param  Type<mixed>  $type
      * @return array<string, mixed>
      */
     public function fragment(Type $type): array
@@ -72,6 +73,7 @@ final readonly class PropertyTypeMapper
     }
 
     /**
+     * @param  Type<mixed>  $inner
      * @return array<string, mixed>
      */
     private function nullable(Type $inner): array
@@ -96,7 +98,7 @@ final readonly class PropertyTypeMapper
     }
 
     /**
-     * @param  list<Type>  $members
+     * @param  list<Type<mixed>>  $members
      * @return array<string, mixed>
      */
     private function union(array $members): array
@@ -262,7 +264,7 @@ final readonly class PropertyTypeMapper
     }
 
     /**
-     * @param  list<Type>  $members
+     * @param  list<Type<mixed>>  $members
      */
     private function allScalar(array $members): bool
     {
@@ -270,7 +272,7 @@ final readonly class PropertyTypeMapper
     }
 
     /**
-     * @param  list<Type>  $members
+     * @param  list<Type<mixed>>  $members
      * @return list<string>
      */
     private function scalarNames(array $members): array
@@ -299,12 +301,17 @@ final readonly class PropertyTypeMapper
     /**
      * A pure-int-keyed collection is a JSON array on the wire — JSON objects
      * have no integer keys.
+     *
+     * @param  Type<mixed>  $keyType
      */
     private function intKeyed(Type $keyType): bool
     {
         return $keyType instanceof BuiltinType && $keyType->getTypeIdentifier() === TypeIdentifier::INT;
     }
 
+    /**
+     * @param  Type<mixed>  $keyType
+     */
     private function keysHint(Type $keyType): ?string
     {
         $names = [];
